@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brejo Manso</title>
+<meta name="claude:search" content="Jogo de fazenda em vista de cima em que um sapo planta, rega, colhe e vende, caça moscas com a língua e precisa se manter úmido. Junte moedas para consertar a ponte.">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<main class="game">
+  <header class="game-header">
+    <div>
+      <p class="eyebrow">Um pequeno jogo de fazenda</p>
+      <h1>Brejo Manso</h1>
+      <p class="subtitle">Cultive com calma, um dia de cada vez.</p>
+    </div>
+    <div class="goal">
+      <span id="goal-label">Conserte a ponte</span>
+      <progress id="goal-progress" max="500" value="30" aria-label="Moedas para consertar a ponte"></progress>
+      <small id="goal-value"></small>
+    </div>
+  </header>
+
+  <section class="play-area" aria-label="Jogo">
+    <p id="hud" class="hud" aria-label="Estado do jogo"></p>
+    <p id="location" class="location"></p>
+    <canvas id="c" width="640" height="448" aria-label="Mapa do brejo. Toque em um local para caminhar e interagir."></canvas>
+    <div class="game-feedback">
+      <p id="hint" class="hint"></p>
+      <p id="msg" class="message" role="status">Bem-vindo ao brejo! Comece arando um quadrado da horta.</p>
+      <p id="save-status" class="save-status" role="status"></p>
+    </div>
+  </section>
+
+  <section class="controls" aria-label="Controles do jogo">
+    <div class="control-group">
+      <span class="control-label">Escolha a semente</span>
+      <div class="buttons"><button id="s0" type="button"></button><button id="s1" type="button"></button></div>
+    </div>
+    <div class="control-group">
+      <span class="control-label">Ações</span>
+      <div class="buttons"><button id="agir" type="button">Interagir <kbd>Espaço</kbd></button><button id="lingua" type="button">Língua <kbd>F</kbd></button><button id="novo" class="reset" type="button">Recomeçar</button></div>
+    </div>
+  </section>
+  <details class="instructions">
+    <summary>Como jogar</summary>
+    <p>Toque no mapa para caminhar e interagir, ou use WASD / setas para andar e espaço para agir. As teclas 1 e 2 escolhem a semente.</p>
+    <p>Na horta, are a terra, plante e regue. Durma na casa para passar o dia; plantas regadas crescem durante a noite. A chuva também ajuda!</p>
+    <p>Colha e leve a produção à caixa de venda. Capture moscas com a língua para adubar a próxima semente. Visite o lago quando a umidade estiver baixa.</p>
+    <p>Explore as trilhas ao norte e ao sul da fazenda. Interaja com os lugares destacados para descobrir seus segredos e ganhar moedas. As trilhas sempre levam de volta à fazenda.</p>
+  </details>
+</main>
+<script src="mundo.js" defer></script>
+<script src="jogo.js" defer></script>
+<script src="desenho.js" defer></script>
+<script src="controles.js" defer></script>
+</body>
+</html>
